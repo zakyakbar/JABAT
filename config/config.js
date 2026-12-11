@@ -21,7 +21,7 @@ var DASH_CONFIG = {
 
   // ---- Spreadsheet ---------------------------------------------------------
   // Kosongkan ('') untuk memakai spreadsheet yang terikat dengan script.
-  SPREADSHEET_ID: '',
+  SPREADSHEET_ID: '1orZSWnFIdvSFxLm26bIQvlkz3Yt5dkcbP4qSLhAtMIM',
 
   // Nama header dibaca dari baris pertama, jadi urutan kolom bebas.
   // Kunci (IO/RE/PS) = nama sheet ringkasan harian.
