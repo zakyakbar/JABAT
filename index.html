@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Penjualan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+  <header class="topbar" id="topbar">
+    <div class="brand-row">
+      <span class="kicker" id="region-label"></span>
+      <h1 id="page-title"></h1>
+    </div>
+
+    <div class="nav-row">
+      <nav class="tabs" role="tablist" aria-label="Halaman">
+        <button class="tab" role="tab" data-page="summary">Summary</button>
+        <button class="tab" role="tab" data-page="product">Product</button>
+        <button class="tab" role="tab" data-page="territory">Territory</button>
+        <button class="tab" role="tab" data-page="sto">STO</button>
+      </nav>
+      <div class="last-update">Last update <strong id="last-update">—</strong></div>
+    </div>
+
+    <div class="filter-row">
+      <button class="btn btn-ghost filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filter</button>
+      <div class="filters" id="filters">
+        <div class="field field-date">
+          <label for="f-date">Tanggal update</label>
+          <div class="date-ctrl">
+            <button class="icon-btn" id="date-prev" aria-label="Hari sebelumnya">&#9664;</button>
+            <input type="date" id="f-date">
+            <button class="icon-btn" id="date-next" aria-label="Hari berikutnya">&#9654;</button>
+          </div>
+        </div>
+        <div class="field"><label for="f-branch">Branch</label><select id="f-branch"></select></div>
+        <div class="field"><label for="f-cluster">Cluster</label><select id="f-cluster"></select></div>
+        <div class="field"><label for="f-city">City</label><select id="f-city"></select></div>
+        <div class="field"><label for="f-kec">Kecamatan</label><select id="f-kec"></select></div>
+        <button class="btn btn-ghost" id="reset">Reset filter</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="status" id="status" hidden></div>
+    <section class="page" id="page-summary" hidden></section>
+    <section class="page" id="page-product" hidden></section>
+    <section class="page" id="page-territory" hidden></section>
+    <section class="page" id="page-sto" hidden></section>
+  </main>
+
+  <div class="tooltip" id="tip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="config/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/png.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/heatmap.js"></script>
+  <script src="js/pages/summary.js"></script>
+  <script src="js/pages/product.js"></script>
+  <script src="js/pages/territory.js"></script>
+  <script src="js/pages/sto.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

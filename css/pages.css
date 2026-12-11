@@ -1,0 +1,104 @@
+/* ==========================================================================
+ * pages.css — gaya khusus per halaman (peta, matriks, STO, toolbar grafik)
+ * ========================================================================== */
+
+/* ---------- Grafik tren ---------- */
+.chart-card { cursor: zoom-in; transition: box-shadow .15s; }
+.chart-card:hover { box-shadow: 0 4px 16px rgba(16,24,40,.09); }
+.chart-card.is-expanded { cursor: zoom-out; }
+.chart-box { position: relative; height: 240px; }
+.chart-card.is-expanded .chart-box { height: 420px; }
+.chart-card .card-head h3 small { color: var(--muted); font-weight: 500; }
+
+/* ---------- Legenda ---------- */
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 12px; color: var(--ink-2); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.gradient-bar { width: 160px; height: 10px; border-radius: 6px; }
+.gradient-bar.growth { background: linear-gradient(90deg, #E11D48, #F5F5F4 50%, #15803D); }
+.gradient-bar.mtd { background: linear-gradient(90deg, #FDEBEF, #E4002B); }
+.scale-labels { display: flex; justify-content: space-between; width: 160px; font-size: 11px; color: var(--muted); }
+
+.seg { display: inline-flex; background: var(--line-2); border-radius: 9px; padding: 3px; gap: 2px; }
+.seg button {
+  border: 0; background: none; height: 28px; padding: 0 12px; border-radius: 7px;
+  font-size: 12.5px; font-weight: 600; color: var(--muted);
+}
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+.toolbar .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.toolbar .group > span { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+/* ---------- Peta kecamatan per cluster ---------- */
+.cluster-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cluster-card { display: flex; flex-direction: column; gap: 10px; }
+.cluster-card.is-hidden { display: none; }
+.cluster-grid.is-zoomed { grid-template-columns: minmax(0, 1fr); }
+.cc-head { display: flex; align-items: center; gap: 10px; min-height: 30px; }
+.cc-head h3 { font-size: 13px; font-weight: 800; letter-spacing: .01em; }
+.cc-title { cursor: zoom-in; }
+.cc-title:hover { color: var(--brand); }
+.cc-spacer { flex: 1; }
+.cc-metric { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cc-metric b { font-size: 13px; color: var(--ink); }
+.cc-body { cursor: zoom-in; border-radius: 10px; background: #FBFBFC; border: 1px solid var(--line-2); padding: 10px; min-height: 120px; }
+.cluster-card.is-zoomed .cc-body { cursor: default; padding: 16px; }
+.cluster-card.is-zoomed .cc-head h3 { order: 0; }
+
+.tile-city { font-size: 11px; font-weight: 700; color: var(--muted); margin: 10px 0 6px; text-transform: uppercase; letter-spacing: .03em; }
+.tile-city:first-child { margin-top: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 5px; }
+.cluster-card.is-zoomed .tiles { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.tile {
+  height: 46px; border-radius: 7px; display: flex; align-items: center; justify-content: center;
+  font-size: 10.5px; font-weight: 700; color: #1f2937; text-align: center; padding: 2px 4px; line-height: 1.1;
+  overflow: hidden; border: 1px solid rgba(255,255,255,.7); cursor: pointer; word-break: break-word;
+}
+.tile.is-sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+.cluster-card.is-zoomed .tile { height: 64px; font-size: 12px; }
+.tile.is-dim { opacity: .3; }
+.tile.is-new { color: #fff; }
+.map-svg { width: 100%; height: auto; display: block; }
+.map-svg path { stroke: #fff; stroke-width: .6; cursor: pointer; transition: opacity .15s; }
+.map-svg path:hover { stroke: var(--ink); stroke-width: 1.2; }
+.map-svg path.is-dim { opacity: .25; }
+.map-svg path.is-sel { stroke: var(--ink); stroke-width: 1.6; }
+.map-inset { margin-top: 10px; max-width: 220px; }
+.map-inset .map-svg { height: 140px; width: 100%; }
+.map-inset-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+
+.revisi-badge {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; color: #92400E; background: #FEF3C7;
+  border: 1px dashed #D97706; border-radius: 6px; padding: 3px 8px;
+}
+.matrix-card { border: 1px dashed #D97706; }
+.matrix-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
+.matrix-filters .field { max-width: 240px; }
+.matrix-box { position: relative; height: 380px; }
+
+/* ---------- Kontrol STO ---------- */
+.sto-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; margin-bottom: 12px; }
+.sto-tools .field { max-width: 240px; min-width: 180px; }
+.sto-wrap { --tbl-max: 72vh; }
+.sto-wrap .tbl { font-size: 12px; }
+
+@media (max-width: 1100px) {
+  .cluster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .matrix-box { height: 320px; }
+  .chart-box { height: 220px; }
+  .chart-card.is-expanded .chart-box { height: 300px; }
+}
+@media (max-width: 640px) {
+  .cluster-grid { grid-template-columns: minmax(0, 1fr); }
+  .cluster-grid.is-zoomed .tiles { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .tiles { grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); }
+  .matrix-box { height: 300px; }
+  .sto-wrap { --tbl-max: 65vh; }
+  .sto-tools .field { flex: 1 1 100%; max-width: none; }
+  .toolbar .group { width: 100%; }
+  .seg { width: 100%; }
+  .seg button { flex: 1; }
+}
